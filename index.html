@@ -1,0 +1,3432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transportation Safety Guidelines</title>
+    <style>
+        :root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  /* RGB versions for opacity control */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  /* Background color tokens (Light Mode) */
+  --color-bg-1: rgba(59, 130, 246, 0.08); /* Light blue */
+  --color-bg-2: rgba(245, 158, 11, 0.08); /* Light yellow */
+  --color-bg-3: rgba(34, 197, 94, 0.08); /* Light green */
+  --color-bg-4: rgba(239, 68, 68, 0.08); /* Light red */
+  --color-bg-5: rgba(147, 51, 234, 0.08); /* Light purple */
+  --color-bg-6: rgba(249, 115, 22, 0.08); /* Light orange */
+  --color-bg-7: rgba(236, 72, 153, 0.08); /* Light pink */
+  --color-bg-8: rgba(6, 182, 212, 0.08); /* Light cyan */
+
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  /* Common style patterns */
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+  --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+  /* RGB versions for opacity control */
+  --color-success-rgb: 33, 128, 141;
+  --color-error-rgb: 192, 21, 47;
+  --color-warning-rgb: 168, 75, 47;
+  --color-info-rgb: 98, 108, 113;
+
+  /* Typography */
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+
+  /* Spacing */
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+    0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+    0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+  /* Animation */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+}
+
+/* Dark mode colors */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* RGB versions for opacity control (Dark Mode) */
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+
+    /* Background color tokens (Dark Mode) */
+    --color-bg-1: rgba(29, 78, 216, 0.15); /* Dark blue */
+    --color-bg-2: rgba(180, 83, 9, 0.15); /* Dark yellow */
+    --color-bg-3: rgba(21, 128, 61, 0.15); /* Dark green */
+    --color-bg-4: rgba(185, 28, 28, 0.15); /* Dark red */
+    --color-bg-5: rgba(107, 33, 168, 0.15); /* Dark purple */
+    --color-bg-6: rgba(194, 65, 12, 0.15); /* Dark orange */
+    --color-bg-7: rgba(190, 24, 93, 0.15); /* Dark pink */
+    --color-bg-8: rgba(8, 145, 178, 0.15); /* Dark cyan */
+
+    /* Semantic Color Tokens (Dark Mode) */
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+    --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-error: var(--color-red-400);
+    --color-success: var(--color-teal-300);
+    --color-warning: var(--color-orange-400);
+    --color-info: var(--color-gray-300);
+    --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+    --color-btn-primary-text: var(--color-slate-900);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+    --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+    --button-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+    /* Common style patterns - updated for dark mode */
+    --focus-ring: 0 0 0 3px var(--color-focus-ring);
+    --focus-outline: 2px solid var(--color-primary);
+    --status-bg-opacity: 0.15;
+    --status-border-opacity: 0.25;
+    --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+    /* RGB versions for dark mode */
+    --color-success-rgb: var(--color-teal-300-rgb);
+    --color-error-rgb: var(--color-red-400-rgb);
+    --color-warning-rgb: var(--color-orange-400-rgb);
+    --color-info-rgb: var(--color-gray-300-rgb);
+  }
+}
+
+/* Base styles */
+html {
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+h1 {
+  font-size: var(--font-size-4xl);
+}
+h2 {
+  font-size: var(--font-size-3xl);
+}
+h3 {
+  font-size: var(--font-size-2xl);
+}
+h4 {
+  font-size: var(--font-size-xl);
+}
+h5 {
+  font-size: var(--font-size-lg);
+}
+h6 {
+  font-size: var(--font-size-md);
+}
+
+p {
+  margin: 0 0 var(--space-16) 0;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12) var(--space-20);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  border: none;
+  text-decoration: none;
+  position: relative;
+  min-height: 48px;
+  min-width: 120px;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-btn-primary-text);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn--primary:active {
+  background: var(--color-primary-active);
+}
+
+.btn--secondary {
+  background: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.btn--secondary:hover {
+  background: var(--color-secondary-hover);
+}
+
+.btn--secondary:active {
+  background: var(--color-secondary-active);
+}
+
+.btn--emergency {
+  background: var(--color-error);
+  color: white;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-xl);
+  padding: var(--space-16) var(--space-24);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn--emergency:hover {
+  background: rgba(var(--color-error-rgb), 0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(var(--color-error-rgb), 0.3);
+}
+
+.btn--full-width {
+  width: 100%;
+}
+
+.btn--large {
+  padding: var(--space-16) var(--space-24);
+  font-size: var(--font-size-xl);
+  min-height: 56px;
+}
+
+/* Form elements */
+.form-control {
+  display: block;
+  width: 100%;
+  padding: var(--space-12) var(--space-16);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+  min-height: 44px;
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+  outline: var(--focus-outline);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--space-8);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-md);
+}
+
+.form-group {
+  margin-bottom: var(--space-16);
+}
+
+/* Card component */
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-card-border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card__body {
+  padding: var(--space-20);
+}
+
+.card__header {
+  padding: var(--space-20);
+  border-bottom: 1px solid var(--color-card-border-inner);
+  background: var(--color-bg-1);
+}
+
+/* Navigation Cards */
+.nav-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-20);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+}
+
+.nav-card__icon {
+  font-size: var(--font-size-4xl);
+  margin-bottom: var(--space-12);
+  display: block;
+}
+
+.nav-card__title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-8);
+  color: var(--color-text);
+}
+
+.nav-card__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Container layout */
+.container {
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: var(--space-16);
+  padding-left: var(--space-16);
+  max-width: var(--container-md);
+}
+
+/* Utility classes */
+.flex {
+  display: flex;
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-center {
+  align-items: center;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-8 {
+  gap: var(--space-8);
+}
+.gap-16 {
+  gap: var(--space-16);
+}
+.gap-24 {
+  gap: var(--space-24);
+}
+
+.grid {
+  display: grid;
+}
+.grid-cols-1 {
+  grid-template-columns: repeat(1, 1fr);
+}
+.grid-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 768px) {
+  .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.mt-16 {
+  margin-top: var(--space-16);
+}
+.mb-16 {
+  margin-bottom: var(--space-16);
+}
+.mt-24 {
+  margin-top: var(--space-24);
+}
+.mb-24 {
+  margin-bottom: var(--space-24);
+}
+.py-16 {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+.py-24 {
+  padding-top: var(--space-24);
+  padding-bottom: var(--space-24);
+}
+
+.text-center {
+  text-align: center;
+}
+.text-left {
+  text-align: left;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Emergency contact styles */
+.emergency-contact {
+  background: var(--color-bg-4);
+  border: 1px solid rgba(var(--color-error-rgb), 0.2);
+  border-radius: var(--radius-base);
+  padding: var(--space-16);
+  margin-bottom: var(--space-12);
+}
+
+.emergency-contact__number {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-error);
+  margin-bottom: var(--space-4);
+}
+
+.emergency-contact__name {
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-4);
+}
+
+.emergency-contact__description {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Checklist styles */
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+
+.checklist__item {
+  display: flex;
+  align-items: flex-start;
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--color-card-border);
+}
+
+.checklist__item:last-child {
+  border-bottom: none;
+}
+
+.checklist__checkbox {
+  width: 20px;
+  height: 20px;
+  margin-right: var(--space-12);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.checklist__text {
+  flex: 1;
+  font-size: var(--font-size-md);
+  line-height: 1.4;
+}
+
+/* Language selector */
+.language-selector {
+  display: flex;
+  gap: var(--space-8);
+  margin-bottom: var(--space-16);
+}
+
+.language-btn {
+  padding: var(--space-6) var(--space-12);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+  font-size: var(--font-size-sm);
+}
+
+.language-btn.active {
+  background: var(--color-primary);
+  color: var(--color-btn-primary-text);
+  border-color: var(--color-primary);
+}
+
+.language-btn:hover {
+  border-color: var(--color-primary);
+}
+
+/* Header */
+.header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-card-border);
+  padding: var(--space-16) 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+.header__back {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-size: var(--font-size-lg);
+  cursor: pointer;
+  padding: var(--space-8);
+}
+
+/* Report form styles */
+.report-form {
+  background: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-24);
+}
+
+.file-upload {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-base);
+  padding: var(--space-24);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.file-upload:hover {
+  border-color: var(--color-primary);
+}
+
+.file-upload__input {
+  display: none;
+}
+
+.file-upload__text {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* Success message */
+.success-message {
+  background: var(--color-bg-3);
+  border: 1px solid rgba(var(--color-success-rgb), 0.2);
+  color: var(--color-success);
+  padding: var(--space-16);
+  border-radius: var(--radius-base);
+  margin-top: var(--space-16);
+  text-align: center;
+}
+
+/* Weather Visual Styles */
+.weather-display {
+  background: linear-gradient(135deg, var(--color-bg-1), var(--color-bg-8));
+  border-radius: var(--radius-lg);
+  padding: var(--space-20);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.2);
+}
+
+.current-weather {
+  align-items: center;
+}
+
+.weather-icon-large {
+  font-size: 3rem;
+}
+
+.weather-info .temperature {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.weather-info .weather-condition {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-4);
+}
+
+.weather-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--font-size-sm);
+}
+
+.detail-icon {
+  font-size: var(--font-size-md);
+}
+
+.hourly-forecast {
+  margin-top: var(--space-16);
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--color-border);
+}
+
+.forecast-title {
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-12);
+  color: var(--color-text);
+}
+
+.forecast-items {
+  display: flex;
+  gap: var(--space-8);
+  overflow-x: auto;
+  padding-bottom: var(--space-8);
+}
+
+.forecast-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 60px;
+  padding: var(--space-12);
+  background: var(--color-surface);
+  border-radius: var(--radius-base);
+  border: 1px solid var(--color-border);
+  transition: all var(--duration-normal);
+}
+
+.forecast-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.forecast-time {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.forecast-icon {
+  font-size: var(--font-size-xl);
+}
+
+.forecast-temp {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+/* Traffic Visual Styles */
+.traffic-overview {
+  background: var(--color-bg-2);
+  border-radius: var(--radius-lg);
+  padding: var(--space-16);
+}
+
+.traffic-grid {
+  gap: var(--space-16);
+}
+
+.traffic-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.traffic-light {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid var(--color-surface);
+  position: relative;
+}
+
+.traffic-light.red {
+  background: #F44336;
+  animation: traffic-blink 2s infinite;
+}
+
+.traffic-light.yellow {
+  background: #FF9800;
+  animation: traffic-blink 3s infinite;
+}
+
+.traffic-light.green {
+  background: #4CAF50;
+}
+
+@keyframes traffic-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.3; }
+}
+
+.traffic-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.traffic-count {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* Alert Items */
+.alert-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border-radius: var(--radius-lg);
+  border-left: 4px solid;
+  position: relative;
+}
+
+.alert-item.status--error {
+  background: rgba(244, 67, 54, 0.05);
+  border-left-color: #F44336;
+}
+
+.alert-item.status--warning {
+  background: rgba(255, 152, 0, 0.05);
+  border-left-color: #FF9800;
+}
+
+.alert-item.status--info {
+  background: rgba(33, 150, 243, 0.05);
+  border-left-color: #2196F3;
+}
+
+.alert-icon {
+  font-size: var(--font-size-xl);
+  flex-shrink: 0;
+  margin-top: var(--space-2);
+}
+
+.alert-content {
+  flex: 1;
+}
+
+.alert-title {
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-4);
+  color: var(--color-text);
+}
+
+.alert-message {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+  line-height: 1.4;
+}
+
+.alert-time {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+.alert-severity {
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  min-width: 40px;
+}
+
+.alert-severity.critical {
+  background: #F44336;
+  color: white;
+}
+
+.alert-severity.medium {
+  background: #FF9800;
+  color: white;
+}
+
+.alert-severity.low {
+  background: #2196F3;
+  color: white;
+}
+
+/* Enhanced Status Elements */
+.status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-base);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  border-left: 4px solid;
+}
+
+.status-icon {
+  font-size: var(--font-size-lg);
+  flex-shrink: 0;
+}
+
+.status--success {
+  background-color: rgba(var(--color-success-rgb), 0.1);
+  color: var(--color-success);
+  border-left-color: var(--color-success);
+}
+
+.status--error {
+  background-color: rgba(var(--color-error-rgb), 0.1);
+  color: var(--color-error);
+  border-left-color: var(--color-error);
+}
+
+.status--warning {
+  background-color: rgba(var(--color-warning-rgb), 0.1);
+  color: var(--color-warning);
+  border-left-color: var(--color-warning);
+}
+
+.status--info {
+  background-color: rgba(var(--color-info-rgb), 0.1);
+  color: var(--color-info);
+  border-left-color: var(--color-info);
+}
+
+/* Visual Enhancement Styles */
+.hero-section {
+  position: relative;
+}
+
+.hero-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-image::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 48%, rgba(var(--color-primary-rgb, 33, 128, 141), 0.1) 50%, transparent 52%);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Visual Language Selector */
+.visual-language-selector {
+  margin: var(--space-16) 0;
+}
+
+.language-flags {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-16);
+}
+
+.flag-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  min-width: 80px;
+}
+
+.flag-btn.active {
+  border-color: var(--color-primary);
+  background: var(--color-bg-1);
+  transform: scale(1.05);
+}
+
+.flag-btn:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.flag-icon {
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--space-4);
+}
+
+.flag-text {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Emergency Visual Enhancements */
+.emergency-section {
+  position: relative;
+}
+
+.emergency-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.emergency-icon-large {
+  font-size: 4rem;
+  z-index: 2;
+  position: relative;
+}
+
+.emergency-pulse {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border: 3px solid var(--color-error);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.btn--animated {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 10px rgba(var(--color-error-rgb), 0.5);
+  }
+  to {
+    box-shadow: 0 0 20px rgba(var(--color-error-rgb), 0.8), 0 0 30px rgba(var(--color-error-rgb), 0.4);
+  }
+}
+
+/* Quick Emergency Contacts */
+.quick-contacts {
+  gap: var(--space-8);
+}
+
+.quick-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-12);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  transition: all var(--duration-normal) var(--ease-standard);
+  cursor: pointer;
+}
+
+.quick-contact:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.contact-icon {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--space-4);
+}
+
+.contact-number {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-error);
+  font-size: var(--font-size-lg);
+}
+
+/* Visual Safety Guidelines */
+.dos-donts-visual {
+  gap: var(--space-24);
+}
+
+.visual-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.visual-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-8);
+  border-radius: var(--radius-base);
+  transition: background-color var(--duration-fast);
+}
+
+.visual-item:hover {
+  background: var(--color-bg-1);
+}
+
+.visual-icon {
+  font-size: var(--font-size-xl);
+  flex-shrink: 0;
+}
+
+.visual-icon.success {
+  color: var(--color-success);
+}
+
+.visual-icon.error {
+  color: var(--color-error);
+}
+
+.visual-text {
+  font-size: var(--font-size-md);
+  flex: 1;
+}
+
+/* Step-by-Step Visual Guide */
+.boarding-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.step-visual {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  background: var(--color-bg-1);
+  border-radius: var(--radius-lg);
+  border-left: 4px solid var(--color-primary);
+  transition: all var(--duration-normal);
+}
+
+.step-visual:hover {
+  transform: translateX(8px);
+  box-shadow: var(--shadow-md);
+}
+
+.step-number {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-btn-primary-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-bold);
+  flex-shrink: 0;
+}
+
+.step-icon {
+  font-size: var(--font-size-2xl);
+  flex-shrink: 0;
+}
+
+.step-text {
+  flex: 1;
+  font-size: var(--font-size-md);
+}
+
+/* Emergency Procedures Visual */
+.emergency-quick-ref {
+  background: var(--color-bg-4);
+  border: 2px solid rgba(var(--color-error-rgb), 0.2);
+}
+
+.emergency-grid {
+  gap: var(--space-16);
+}
+
+.emergency-type {
+  text-align: center;
+  padding: var(--space-16);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  transition: all var(--duration-normal);
+  cursor: pointer;
+}
+
+.emergency-type:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.emergency-type-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-8);
+}
+
+.emergency-type-title {
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-4);
+}
+
+.emergency-type-action {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Fire Procedure Visual Steps */
+.fire-procedure-visual {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.procedure-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  border-radius: var(--radius-base);
+  transition: all var(--duration-normal);
+}
+
+.procedure-step:hover {
+  transform: translateX(8px);
+}
+
+.step-icon-large {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  background: var(--color-surface);
+  border-radius: 50%;
+  border: 2px solid #D32F2F;
+  flex-shrink: 0;
+}
+
+.step-content {
+  flex: 1;
+}
+
+.step-title {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-lg);
+  color: #D32F2F;
+  margin-bottom: var(--space-4);
+}
+
+.step-description {
+  color: var(--color-text);
+}
+
+/* First Aid Visual Cards */
+.first-aid-grid {
+  gap: var(--space-16);
+}
+
+.first-aid-card {
+  text-align: center;
+  padding: var(--space-20);
+  background: var(--color-bg-3);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(var(--color-success-rgb), 0.2);
+  transition: all var(--duration-normal);
+}
+
+.first-aid-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.first-aid-icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-12);
+}
+
+.first-aid-card h4 {
+  color: var(--color-success);
+  margin-bottom: var(--space-12);
+}
+
+.first-aid-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.first-aid-steps li {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid rgba(var(--color-success-rgb), 0.1);
+  font-size: var(--font-size-sm);
+}
+
+.first-aid-steps li:last-child {
+  border-bottom: none;
+}
+
+.first-aid-steps li::before {
+  content: '✓';
+  color: var(--color-success);
+  font-weight: var(--font-weight-bold);
+  margin-right: var(--space-8);
+}
+
+/* Vehicle Inspection Visual */
+.inspection-overview {
+  background: var(--color-bg-2);
+}
+
+.inspection-grid {
+  gap: var(--space-16);
+}
+
+.inspection-part {
+  padding: var(--space-16);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  transition: all var(--duration-normal);
+  cursor: pointer;
+  position: relative;
+}
+
+.inspection-part:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.part-icon {
+  margin-bottom: var(--space-8);
+}
+
+.part-name {
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--space-8);
+}
+
+.status-indicator {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin: 0 auto;
+  position: relative;
+}
+
+.status-indicator.good {
+  background: #4CAF50;
+}
+
+.status-indicator.warning {
+  background: #FF9800;
+  animation: warning-pulse 2s infinite;
+}
+
+.status-indicator.danger {
+  background: #F44336;
+  animation: danger-pulse 1s infinite;
+}
+
+@keyframes warning-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes danger-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+.status-legend {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-24);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--font-size-sm);
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.status-dot.good { background: #4CAF50; }
+.status-dot.warning { background: #FF9800; }
+.status-dot.danger { background: #F44336; }
+
+/* Issue Category Cards */
+.issue-categories {
+  gap: var(--space-16);
+}
+
+.category-card {
+  text-align: center;
+  padding: var(--space-20);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--duration-normal);
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary);
+}
+
+.category-card.selected {
+  border-color: var(--color-primary);
+  background: var(--color-bg-1);
+}
+
+.category-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-12);
+}
+
+.category-name {
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-8);
+  color: var(--color-text);
+}
+
+.category-example {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+/* Section Heroes */
+.section-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.section-hero img {
+  transition: transform var(--duration-normal);
+}
+
+.section-hero:hover img {
+  transform: scale(1.02);
+}
+
+/* Accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+  .container {
+    padding-left: var(--space-12);
+    padding-right: var(--space-12);
+  }
+  
+  .btn {
+    min-height: 44px;
+    font-size: var(--font-size-md);
+  }
+  
+  .btn--large {
+    min-height: 52px;
+  }
+  
+  .nav-card {
+    padding: var(--space-16);
+  }
+  
+  .grid-cols-2 {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+  
+  .emergency-icon-large {
+    font-size: 3rem;
+  }
+  
+  .step-visual {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--space-12);
+  }
+  
+  .procedure-step {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--space-12);
+  }
+  
+  .dos-donts-visual {
+    grid-template-columns: 1fr;
+  }
+  
+  .boarding-steps .step-visual {
+    flex-direction: row;
+  }
+  
+  .flag-btn {
+    min-width: 60px;
+    padding: var(--space-8) var(--space-12);
+  }
+  
+  .flag-text {
+    font-size: var(--font-size-xs);
+  }
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <button class="header__back" onclick="showDashboard()" aria-label="Back to dashboard">
+                    ← Back
+                </button>
+                <h1 class="header__title">Transport Safety Guidelines</h1>
+                <div class="language-selector">
+                    <button class="language-btn active" onclick="setLanguage('en')">EN</button>
+                    <button class="language-btn" onclick="setLanguage('hi')">हिं</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-24">
+        <!-- Dashboard Section -->
+        <div id="dashboard">
+            <!-- Hero Section with Visual -->
+            <div class="hero-section text-center mb-24">
+                <div class="hero-image mb-16">
+                    <img src="https://pplx-res.cloudinary.com/image/upload/v1759821959/pplx_project_search_images/bcfa1614d8e85826286378427c77b92e155c6b76.png" alt="Bus Safety Guidelines" style="max-width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
+                </div>
+                <h1 data-translate="welcome">Welcome to Transportation Safety Guidelines</h1>
+                <p data-translate="subtitle" class="mt-16">Scan this QR code for instant access to safety protocols, emergency contacts, and compliance checklists</p>
+                
+                <!-- Visual Language Selector with Flag Icons -->
+                <div class="visual-language-selector mt-16">
+                    <div class="language-flags flex justify-center gap-8">
+                        <button class="flag-btn active" onclick="setLanguage('en')">
+                            <span class="flag-icon">🇬🇧</span>
+                            <span class="flag-text">English</span>
+                        </button>
+                        <button class="flag-btn" onclick="setLanguage('hi')">
+                            <span class="flag-icon">🇮🇳</span>
+                            <span class="flag-text">हिन्दी</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Button with Visual Enhancement -->
+            <div class="emergency-section text-center mb-24">
+                <div class="emergency-visual mb-16">
+                    <div class="emergency-icon-large">🚨</div>
+                    <div class="emergency-pulse"></div>
+                </div>
+                <button class="btn btn--emergency btn--full-width btn--animated" onclick="showEmergency()" data-translate="emergency_button">
+                    🚨 EMERGENCY HELP
+                </button>
+                <p class="mt-8" style="font-size: var(--font-size-sm); color: var(--color-text-secondary);" data-translate="emergency_subtitle">Tap for immediate emergency assistance</p>
+                
+                <!-- Quick Emergency Contacts Preview -->
+                <div class="quick-contacts mt-16 grid grid-cols-2 gap-8">
+                    <div class="quick-contact">
+                        <span class="contact-icon">🚔</span>
+                        <span class="contact-number">100</span>
+                    </div>
+                    <div class="quick-contact">
+                        <span class="contact-icon">🚒</span>
+                        <span class="contact-number">101</span>
+                    </div>
+                    <div class="quick-contact">
+                        <span class="contact-icon">🚑</span>
+                        <span class="contact-number">108</span>
+                    </div>
+                    <div class="quick-contact">
+                        <span class="contact-icon">🛣️</span>
+                        <span class="contact-number">1033</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Navigation -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-16">
+                <div class="nav-card" onclick="showSafetyGuidelines()">
+                    <span class="nav-card__icon">🛡️</span>
+                    <h3 class="nav-card__title" data-translate="safety_guidelines">Safety Guidelines</h3>
+                    <p class="nav-card__subtitle" data-translate="safety_subtitle">Passenger &amp; Driver Rules</p>
+                </div>
+
+                <div class="nav-card" onclick="showEmergencyProtocols()">
+                    <span class="nav-card__icon">🚑</span>
+                    <h3 class="nav-card__title" data-translate="emergency_protocols">Emergency Protocols</h3>
+                    <p class="nav-card__subtitle" data-translate="emergency_subtitle_nav">Step-by-step procedures</p>
+                </div>
+
+                <div class="nav-card" onclick="showCompliance()">
+                    <span class="nav-card__icon">📋</span>
+                    <h3 class="nav-card__title" data-translate="compliance">Compliance</h3>
+                    <p class="nav-card__subtitle" data-translate="compliance_subtitle">Checklists &amp; Requirements</p>
+                </div>
+
+                <div class="nav-card" onclick="showVehicleInspection()">
+                    <span class="nav-card__icon">🔧</span>
+                    <h3 class="nav-card__title" data-translate="vehicle_inspection">Vehicle Inspection</h3>
+                    <p class="nav-card__subtitle" data-translate="inspection_subtitle">Daily safety checks</p>
+                </div>
+
+                <div class="nav-card" onclick="showReportIssue()">
+                    <span class="nav-card__icon">📝</span>
+                    <h3 class="nav-card__title" data-translate="report_issue">Report Issue</h3>
+                    <p class="nav-card__subtitle" data-translate="report_subtitle">Safety concerns &amp; feedback</p>
+                </div>
+
+                <div class="nav-card" onclick="showRealTimeUpdates()">
+                    <span class="nav-card__icon">📡</span>
+                    <h3 class="nav-card__title" data-translate="real_time_updates">Real-time Updates</h3>
+                    <p class="nav-card__subtitle" data-translate="updates_subtitle">Traffic &amp; weather alerts</p>
+                </div>
+
+                <div class="nav-card" onclick="showResources()">
+                    <span class="nav-card__icon">📊</span>
+                    <h3 class="nav-card__title" data-translate="resources">Resources</h3>
+                    <p class="nav-card__subtitle" data-translate="resources_subtitle">Charts &amp; insights</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Section -->
+        <div id="emergency" class="hidden">
+            <div class="text-center mb-24">
+                <h2 data-translate="emergency_contacts_title">Emergency Contacts</h2>
+                <p data-translate="emergency_help_text">Call immediately for assistance</p>
+            </div>
+
+            <div id="emergency-contacts">
+                <!-- Emergency contacts will be populated by JavaScript -->
+            </div>
+
+            <div class="mt-24">
+                <h3 data-translate="emergency_tips">Emergency Tips</h3>
+                <ul class="checklist">
+                    <li class="checklist__item">
+                        <span class="checklist__text" data-translate="tip_1">Stay calm and assess the situation</span>
+                    </li>
+                    <li class="checklist__item">
+                        <span class="checklist__text" data-translate="tip_2">Call appropriate emergency number</span>
+                    </li>
+                    <li class="checklist__item">
+                        <span class="checklist__text" data-translate="tip_3">Provide clear location information</span>
+                    </li>
+                    <li class="checklist__item">
+                        <span class="checklist__text" data-translate="tip_4">Follow dispatcher instructions</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Safety Guidelines Section -->
+        <div id="safety-guidelines" class="hidden">
+            <div class="section-hero mb-24">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1757017267/pplx_project_search_images/f76d61d739f3a4adac0ca7b17cb06a7f85c5f18b.png" alt="Bus Passenger Safety" style="max-width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
+            </div>
+            <h2 data-translate="safety_guidelines_title">Safety Guidelines</h2>
+            
+            <!-- Visual Safety Overview -->
+            <div class="safety-overview card mt-16">
+                <div class="card__body">
+                    <div class="dos-donts-visual grid grid-cols-1 md:grid-cols-2 gap-16">
+                        <div class="dos-section">
+                            <h4 class="text-center mb-16" style="color: var(--color-success);">✅ DO's</h4>
+                            <div class="visual-list">
+                                <div class="visual-item">
+                                    <span class="visual-icon success">✅</span>
+                                    <span class="visual-text">Wear seatbelt properly</span>
+                                </div>
+                                <div class="visual-item">
+                                    <span class="visual-icon success">✅</span>
+                                    <span class="visual-text">Stay seated while moving</span>
+                                </div>
+                                <div class="visual-item">
+                                    <span class="visual-icon success">✅</span>
+                                    <span class="visual-text">Hold handrails</span>
+                                </div>
+                                <div class="visual-item">
+                                    <span class="visual-icon success">✅</span>
+                                    <span class="visual-text">Wait for complete stop</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="donts-section">
+                            <h4 class="text-center mb-16" style="color: var(--color-error);">❌ DON'Ts</h4>
+                            <div class="visual-list">
+                                <div class="visual-item">
+                                    <span class="visual-icon error">❌</span>
+                                    <span class="visual-text">Don't stand near doors</span>
+                                </div>
+                                <div class="visual-item">
+                                    <span class="visual-icon error">❌</span>
+                                    <span class="visual-text">Don't distract driver</span>
+                                </div>
+                                <div class="visual-item">
+                                    <span class="visual-icon error">❌</span>
+                                    <span class="visual-text">Don't block aisles</span>
+                                </div>
+                                <div class="visual-item">
+                                    <span class="visual-icon error">❌</span>
+                                    <span class="visual-text">Don't use mobile while boarding</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Passenger Safety -->
+            <div class="card mt-16">
+                <div class="card__header">
+                    <h3 data-translate="passenger_safety">👥 Passenger Safety</h3>
+                </div>
+                <div class="card__body">
+                    <h4 data-translate="boarding_rules">🚌 Step-by-Step Boarding Guide</h4>
+                    <div class="boarding-steps mb-16">
+                        <div class="step-visual">
+                            <div class="step-number">1</div>
+                            <div class="step-icon">🛑</div>
+                            <div class="step-text" data-translate="board_1">Wait for vehicle to come to complete stop</div>
+                        </div>
+                        <div class="step-visual">
+                            <div class="step-number">2</div>
+                            <div class="step-icon">🚪</div>
+                            <div class="step-text" data-translate="board_2">Allow passengers to exit before boarding</div>
+                        </div>
+                        <div class="step-visual">
+                            <div class="step-number">3</div>
+                            <div class="step-icon">✋</div>
+                            <div class="step-text" data-translate="board_3">Hold handrails while boarding and exiting</div>
+                        </div>
+                        <div class="step-visual">
+                            <div class="step-number">4</div>
+                            <div class="step-icon">➡️</div>
+                            <div class="step-text" data-translate="board_4">Move to available seats quickly</div>
+                        </div>
+                        <div class="step-visual">
+                            <div class="step-number">5</div>
+                            <div class="step-icon">🛤️</div>
+                            <div class="step-text" data-translate="board_5">Keep aisles and exits clear</div>
+                        </div>
+                    </div>
+                    <ul class="checklist mb-16" style="display: none;">
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="board_1">Wait for vehicle to come to complete stop</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="board_2">Allow passengers to exit before boarding</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="board_3">Hold handrails while boarding and exiting</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="board_4">Move to available seats quickly</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="board_5">Keep aisles and exits clear</span>
+                        </li>
+                    </ul>
+
+                    <h4 data-translate="behavior_rules">Behavior Rules</h4>
+                    <ul class="checklist">
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="behave_1">Remain seated while vehicle is moving</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="behave_2">Keep noise levels reasonable</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="behave_3">No smoking or alcohol consumption</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="behave_4">Respect other passengers</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="behave_5">Follow conductor/driver instructions</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Driver Protocols -->
+            <div class="card mt-16">
+                <div class="card__header">
+                    <h3 data-translate="driver_protocols">🚗 Driver Protocols</h3>
+                </div>
+                <div class="card__body">
+                    <h4 data-translate="safety_requirements">Safety Requirements</h4>
+                    <ul class="checklist">
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="driver_1">Valid driving license (minimum 5 years experience for school buses)</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="driver_2">No mobile phone use while driving</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="driver_3">Maximum speed limit: 50 km/h in city, 40 km/h for school buses</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="driver_4">Mandatory rest breaks every 4 hours</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="driver_5">Zero tolerance for alcohol/drugs</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="driver_6">Uniform and identification required</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Protocols Section -->
+        <div id="emergency-protocols" class="hidden">
+            <div class="section-hero mb-24">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1755783002/pplx_project_search_images/7097fbe142531835c1f1872575aa6486db79220e.png" alt="Emergency Evacuation Procedures" style="max-width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
+            </div>
+            <h2 data-translate="emergency_protocols_title">Emergency Protocols</h2>
+            
+            <!-- Emergency Quick Reference Card -->
+            <div class="emergency-quick-ref card mt-16">
+                <div class="card__body">
+                    <h3 class="text-center mb-16">⚡ Emergency Quick Reference</h3>
+                    <div class="emergency-grid grid grid-cols-2 md:grid-cols-4 gap-8">
+                        <div class="emergency-type">
+                            <div class="emergency-type-icon" style="color: #D32F2F;">🔥</div>
+                            <div class="emergency-type-title">Fire</div>
+                            <div class="emergency-type-action">Call 101</div>
+                        </div>
+                        <div class="emergency-type">
+                            <div class="emergency-type-icon" style="color: #1976D2;">🚨</div>
+                            <div class="emergency-type-title">Accident</div>
+                            <div class="emergency-type-action">Call 100/108</div>
+                        </div>
+                        <div class="emergency-type">
+                            <div class="emergency-type-icon" style="color: #388E3C;">🏥</div>
+                            <div class="emergency-type-title">Medical</div>
+                            <div class="emergency-type-action">Call 108</div>
+                        </div>
+                        <div class="emergency-type">
+                            <div class="emergency-type-icon" style="color: #F57C00;">🛣️</div>
+                            <div class="emergency-type-title">Highway</div>
+                            <div class="emergency-type-action">Call 1033</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-16">
+                <div class="card__header">
+                    <h3 data-translate="fire_emergency">🔥 Fire Emergency - 7 Step Visual Guide</h3>
+                </div>
+                <div class="card__body">
+                    <div class="fire-procedure-visual">
+                        <div class="procedure-step" style="background: rgba(211, 47, 47, 0.1); border-left: 4px solid #D32F2F;">
+                            <div class="step-icon-large">🛑</div>
+                            <div class="step-content">
+                                <div class="step-title">Step 1: Stop Vehicle</div>
+                                <div class="step-description" data-translate="fire_1">Stop vehicle immediately in safe location</div>
+                            </div>
+                        </div>
+                        <div class="procedure-step" style="background: rgba(211, 47, 47, 0.1); border-left: 4px solid #D32F2F;">
+                            <div class="step-icon-large">🔑</div>
+                            <div class="step-content">
+                                <div class="step-title">Step 2: Turn Off Engine</div>
+                                <div class="step-description" data-translate="fire_2">Turn off engine and electrical systems</div>
+                            </div>
+                        </div>
+                        <div class="procedure-step" style="background: rgba(211, 47, 47, 0.1); border-left: 4px solid #D32F2F;">
+                            <div class="step-icon-large">🚪</div>
+                            <div class="step-content">
+                                <div class="step-title">Step 3: Evacuate</div>
+                                <div class="step-description" data-translate="fire_3">Evacuate all passengers using nearest exits</div>
+                            </div>
+                        </div>
+                        <div class="procedure-step" style="background: rgba(211, 47, 47, 0.1); border-left: 4px solid #D32F2F;">
+                            <div class="step-icon-large">🏃</div>
+                            <div class="step-content">
+                                <div class="step-title">Step 4: Move Away</div>
+                                <div class="step-description" data-translate="fire_4">Move passengers at least 100 feet away</div>
+                            </div>
+                        </div>
+                        <div class="procedure-step" style="background: rgba(211, 47, 47, 0.1); border-left: 4px solid #D32F2F;">
+                            <div class="step-icon-large">📞</div>
+                            <div class="step-content">
+                                <div class="step-title">Step 5: Call Fire Dept</div>
+                                <div class="step-description" data-translate="fire_5">Call fire department (101)</div>
+                            </div>
+                        </div>
+                        <div class="procedure-step" style="background: rgba(211, 47, 47, 0.1); border-left: 4px solid #D32F2F;">
+                            <div class="step-icon-large">🧯</div>
+                            <div class="step-content">
+                                <div class="step-title">Step 6: Use Extinguisher</div>
+                                <div class="step-description" data-translate="fire_6">Use fire extinguisher only if safe to do so</div>
+                            </div>
+                        </div>
+                        <div class="procedure-step" style="background: rgba(211, 47, 47, 0.1); border-left: 4px solid #D32F2F;">
+                            <div class="step-icon-large">⛔</div>
+                            <div class="step-content">
+                                <div class="step-title">Step 7: Stay Away</div>
+                                <div class="step-description" data-translate="fire_7">Do not re-enter vehicle</div>
+                            </div>
+                        </div>
+                    </div>
+                    <ol class="checklist" style="display: none;">
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="fire_1">Stop vehicle immediately in safe location</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="fire_2">Turn off engine and electrical systems</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="fire_3">Evacuate all passengers using nearest exits</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="fire_4">Move passengers at least 100 feet away</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="fire_5">Call fire department (101)</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="fire_6">Use fire extinguisher only if safe to do so</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="fire_7">Do not re-enter vehicle</span>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="card mt-16">
+                <div class="card__header">
+                    <h3 data-translate="accident_response">🚨 Accident Response</h3>
+                </div>
+                <div class="card__body">
+                    <ol class="checklist">
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="accident_1">Ensure your safety first</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="accident_2">Check for injuries</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="accident_3">Call emergency services (100/108)</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="accident_4">Move vehicles if blocking traffic (if safe)</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="accident_5">Set up warning triangles/hazard lights</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="accident_6">Exchange insurance information</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="accident_7">Document scene with photos</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="accident_8">Report to transport authority</span>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- First Aid Visual Guide -->
+            <div class="card mt-16">
+                <div class="card__header">
+                    <h3 data-translate="medical_emergency">🏥 Medical Emergency &amp; First Aid</h3>
+                </div>
+                <div class="card__body">
+                    <div class="first-aid-hero mb-16">
+                        <img src="https://pplx-res.cloudinary.com/image/upload/v1760682397/pplx_project_search_images/f33a0b6f7a7c2f8f63e550e56541b2a8731dcea7.png" alt="First Aid Procedures" style="max-width: 100%; height: auto; border-radius: var(--radius-base);">
+                    </div>
+                    
+                    <!-- First Aid Quick Actions -->
+                    <div class="first-aid-grid grid grid-cols-1 md:grid-cols-3 gap-16 mb-16">
+                        <div class="first-aid-card">
+                            <div class="first-aid-icon">❤️</div>
+                            <h4>CPR Steps</h4>
+                            <ul class="first-aid-steps">
+                                <li>Check response</li>
+                                <li>Call 108</li>
+                                <li>30 compressions</li>
+                                <li>2 rescue breaths</li>
+                                <li>Repeat</li>
+                            </ul>
+                        </div>
+                        <div class="first-aid-card">
+                            <div class="first-aid-icon">🩹</div>
+                            <h4>Bleeding Control</h4>
+                            <ul class="first-aid-steps">
+                                <li>Apply pressure</li>
+                                <li>Elevate wound</li>
+                                <li>Use clean cloth</li>
+                                <li>Call 108 if severe</li>
+                            </ul>
+                        </div>
+                        <div class="first-aid-card">
+                            <div class="first-aid-icon">🫁</div>
+                            <h4>Choking Response</h4>
+                            <ul class="first-aid-steps">
+                                <li>Encourage coughing</li>
+                                <li>5 back blows</li>
+                                <li>5 abdominal thrusts</li>
+                                <li>Repeat</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <ol class="checklist">
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="medical_1">Stop vehicle safely</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="medical_2">Assess patient condition</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="medical_3">Call ambulance (108)</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="medical_4">Provide first aid if trained</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="medical_5">Keep patient calm and comfortable</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="medical_6">Clear airway if needed</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="medical_7">Control bleeding with pressure</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="medical_8">Do not move severely injured persons</span>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Compliance Section -->
+        <div id="compliance" class="hidden">
+            <h2 data-translate="compliance_title">Compliance Requirements</h2>
+            
+            <div class="card mt-16">
+                <div class="card__header">
+                    <h3 data-translate="documentation">📄 Documentation</h3>
+                </div>
+                <div class="card__body">
+                    <ul class="checklist">
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="doc_1">Valid registration certificate</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="doc_2">Insurance papers</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="doc_3">Driver's license</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="doc_4">Route permit</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="doc_5">Fitness certificate</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="doc_6">Pollution under control certificate</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mt-16">
+                <div class="card__header">
+                    <h3 data-translate="safety_equipment">🛠️ Safety Equipment</h3>
+                </div>
+                <div class="card__body">
+                    <ul class="checklist">
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="equip_1">Fire extinguisher (2 minimum for buses)</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="equip_2">First aid kit</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="equip_3">Warning triangle</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="equip_4">Speed governor (40 km/h limit)</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="equip_5">Emergency exits clearly marked</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="equip_6">Seat belts where required</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vehicle Inspection Section -->
+        <div id="vehicle-inspection" class="hidden">
+            <div class="section-hero mb-24">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1760682380/pplx_project_search_images/21add73d06f4342afbeb090e9a6bbf74f06b037f.png" alt="Vehicle Inspection Checklist" style="max-width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
+            </div>
+            <h2 data-translate="vehicle_inspection_title">Daily Vehicle Inspection</h2>
+            
+            <!-- Visual Inspection Overview -->
+            <div class="inspection-overview card mt-16">
+                <div class="card__body">
+                    <div class="inspection-grid grid grid-cols-2 md:grid-cols-5 gap-8 text-center">
+                        <div class="inspection-part" data-part="tires">
+                            <div class="part-icon" style="font-size: 2rem;">🛞</div>
+                            <div class="part-name">Tires</div>
+                            <div class="status-indicator good" title="Good"></div>
+                        </div>
+                        <div class="inspection-part" data-part="lights">
+                            <div class="part-icon" style="font-size: 2rem;">💡</div>
+                            <div class="part-name">Lights</div>
+                            <div class="status-indicator good" title="Good"></div>
+                        </div>
+                        <div class="inspection-part" data-part="brakes">
+                            <div class="part-icon" style="font-size: 2rem;">🛑</div>
+                            <div class="part-name">Brakes</div>
+                            <div class="status-indicator warning" title="Attention Needed"></div>
+                        </div>
+                        <div class="inspection-part" data-part="engine">
+                            <div class="part-icon" style="font-size: 2rem;">⚙️</div>
+                            <div class="part-name">Engine</div>
+                            <div class="status-indicator good" title="Good"></div>
+                        </div>
+                        <div class="inspection-part" data-part="safety">
+                            <div class="part-icon" style="font-size: 2rem;">🧰</div>
+                            <div class="part-name">Safety Equipment</div>
+                            <div class="status-indicator good" title="Good"></div>
+                        </div>
+                    </div>
+                    <div class="status-legend mt-16 text-center">
+                        <span class="legend-item"><div class="status-dot good"></div> Good</span>
+                        <span class="legend-item"><div class="status-dot warning"></div> Attention Needed</span>
+                        <span class="legend-item"><div class="status-dot danger"></div> Immediate Action</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-16">
+                <div class="card__header">
+                    <h3 data-translate="exterior_check">🚗 Exterior Check</h3>
+                </div>
+                <div class="card__body">
+                    <ul class="checklist">
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="ext_1">Check body damage, dents, scratches</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="ext_2">Inspect tires for wear and proper pressure</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="ext_3">Test all lights (headlights, taillights, indicators)</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="ext_4">Check mirrors for damage and proper adjustment</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="ext_5">Verify license plate visibility</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mt-16">
+                <div class="card__header">
+                    <h3 data-translate="interior_check">🪑 Interior Check</h3>
+                </div>
+                <div class="card__body">
+                    <ul class="checklist">
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="int_1">Check all seats and seatbelts</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="int_2">Test door operations and locks</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="int_3">Verify emergency exits function</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="int_4">Check first aid kit and fire extinguisher</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="int_5">Ensure handrails secure</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mt-16">
+                <div class="card__header">
+                    <h3 data-translate="mechanical_check">⚙️ Mechanical Check</h3>
+                </div>
+                <div class="card__body">
+                    <ul class="checklist">
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="mech_1">Check engine oil level</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="mech_2">Inspect brake fluid level</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="mech_3">Test steering responsiveness</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="mech_4">Check windshield wipers and washers</span>
+                        </li>
+                        <li class="checklist__item">
+                            <input type="checkbox" class="checklist__checkbox">
+                            <span class="checklist__text" data-translate="mech_5">Verify horn functionality</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Issue Section -->
+        <div id="report-issue" class="hidden">
+            <h2 data-translate="report_issue_title">Report Safety Issue</h2>
+            
+            <!-- Visual Issue Categories -->
+            <div class="issue-categories grid grid-cols-2 md:grid-cols-3 gap-8 mt-16 mb-24">
+                <div class="category-card" data-category="safety">
+                    <div class="category-icon" style="color: #FF9800;">⚠️</div>
+                    <div class="category-name">Safety Concern</div>
+                    <div class="category-example">Broken handrail, loose seats</div>
+                </div>
+                <div class="category-card" data-category="maintenance">
+                    <div class="category-icon" style="color: #2196F3;">🔧</div>
+                    <div class="category-name">Maintenance Issue</div>
+                    <div class="category-example">Oil leak, tire damage</div>
+                </div>
+                <div class="category-card" data-category="behavior">
+                    <div class="category-icon" style="color: #9C27B0;">👤</div>
+                    <div class="category-name">Driver Behavior</div>
+                    <div class="category-example">Speed, phone usage concern</div>
+                </div>
+                <div class="category-card" data-category="emergency">
+                    <div class="category-icon" style="color: #F44336;">🚨</div>
+                    <div class="category-name">Emergency</div>
+                    <div class="category-example">Immediate safety threat</div>
+                </div>
+                <div class="category-card" data-category="facility">
+                    <div class="category-icon" style="color: #607D8B;">🏢</div>
+                    <div class="category-name">Facility Problem</div>
+                    <div class="category-example">Bus stop, station issue</div>
+                </div>
+                <div class="category-card" data-category="route">
+                    <div class="category-icon" style="color: #795548;">🗺️</div>
+                    <div class="category-name">Route Issue</div>
+                    <div class="category-example">Schedule, path problems</div>
+                </div>
+            </div>
+            
+            <div class="report-form mt-16">
+                <form id="issue-form">
+                    <div class="form-group">
+                        <label for="issue-type" class="form-label" data-translate="issue_type">Issue Type</label>
+                        <select id="issue-type" class="form-control" required>
+                            <option value="" data-translate="select_issue">Select issue type</option>
+                            <option value="safety" data-translate="safety_concern">Safety Concern</option>
+                            <option value="maintenance" data-translate="maintenance_issue">Maintenance Issue</option>
+                            <option value="behavior" data-translate="driver_behavior">Driver Behavior</option>
+                            <option value="equipment" data-translate="equipment_problem">Equipment Problem</option>
+                            <option value="route" data-translate="route_issue">Route Issue</option>
+                            <option value="other" data-translate="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehicle-number" class="form-label" data-translate="vehicle_number">Vehicle Number</label>
+                        <input type="text" id="vehicle-number" class="form-control" placeholder="e.g., MH 12 AB 1234">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location" class="form-label" data-translate="location">Location</label>
+                        <input type="text" id="location" class="form-control" placeholder="Current location or route">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description" class="form-label" data-translate="description">Description</label>
+                        <textarea id="description" class="form-control" rows="4" placeholder="Describe the issue in detail" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" data-translate="photo_evidence">Photo Evidence (Optional)</label>
+                        <div class="file-upload" onclick="document.getElementById('photo-input').click()">
+                            <input type="file" id="photo-input" class="file-upload__input" accept="image/*" multiple>
+                            <div class="file-upload__text" data-translate="upload_text">Tap to upload photos</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact" class="form-label" data-translate="contact_info">Contact Information (Optional)</label>
+                        <input type="text" id="contact" class="form-control" placeholder="Phone number or email">
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--full-width" data-translate="submit_report">Submit Report</button>
+                </form>
+
+                <div id="report-success" class="success-message hidden" data-translate="report_submitted">
+                    Report submitted successfully! Thank you for helping improve transportation safety.
+                </div>
+            </div>
+        </div>
+
+        <!-- Real-time Updates Section -->
+        <div id="real-time-updates" class="hidden">
+            <div class="text-center mb-24">
+                <h2 data-translate="real_time_updates_title">Real-time Updates</h2>
+                <p data-translate="updates_help_text">Stay informed about current conditions and alerts</p>
+                <div class="flex justify-between items-center mt-16">
+                    <span data-translate="last_updated">Last updated: <span id="last-update-time">2 minutes ago</span></span>
+                    <button class="btn btn--secondary" onclick="refreshUpdates()" data-translate="refresh">🔄 Refresh</button>
+                </div>
+            </div>
+
+            <!-- Weather Alerts with Visual Icons -->
+            <div class="card mt-16">
+                <div class="card__header">
+                    <h3 data-translate="weather_alerts">🌤️ Weather Alerts</h3>
+                </div>
+                <div class="card__body">
+                    <!-- Current Weather Display -->
+                    <div class="weather-display mb-16">
+                        <div class="current-weather flex items-center justify-between">
+                            <div class="weather-main flex items-center gap-16">
+                                <div class="weather-icon-large">🌧️</div>
+                                <div class="weather-info">
+                                    <div class="temperature">24°C</div>
+                                    <div class="weather-condition">Light Rain</div>
+                                </div>
+                            </div>
+                            <div class="weather-details text-right">
+                                <div class="detail-item">
+                                    <span class="detail-icon">👁️</span>
+                                    <span class="detail-text">Visibility: Good</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">💨</span>
+                                    <span class="detail-text">Wind: 15 km/h</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">💧</span>
+                                    <span class="detail-text">Humidity: 78%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Weather Alerts -->
+                    <div class="weather-alerts">
+                        <div class="status status--warning mb-12">
+                            <span class="status-icon">⚠️</span>
+                            <span data-translate="weather_alert_1">Heavy rain expected in next 2 hours. Reduce speed and maintain safe distance.</span>
+                        </div>
+                        
+                        <!-- Hourly Forecast Mini -->
+                        <div class="hourly-forecast">
+                            <div class="forecast-title">Next 6 Hours</div>
+                            <div class="forecast-items flex gap-8">
+                                <div class="forecast-item">
+                                    <div class="forecast-time">2PM</div>
+                                    <div class="forecast-icon">🌧️</div>
+                                    <div class="forecast-temp">22°</div>
+                                </div>
+                                <div class="forecast-item">
+                                    <div class="forecast-time">3PM</div>
+                                    <div class="forecast-icon">☁️</div>
+                                    <div class="forecast-temp">23°</div>
+                                </div>
+                                <div class="forecast-item">
+                                    <div class="forecast-time">4PM</div>
+                                    <div class="forecast-icon">⛅</div>
+                                    <div class="forecast-temp">25°</div>
+                                </div>
+                                <div class="forecast-item">
+                                    <div class="forecast-time">5PM</div>
+                                    <div class="forecast-icon">☀️</div>
+                                    <div class="forecast-temp">27°</div>
+                                </div>
+                                <div class="forecast-item">
+                                    <div class="forecast-time">6PM</div>
+                                    <div class="forecast-icon">☀️</div>
+                                    <div class="forecast-temp">26°</div>
+                                </div>
+                                <div class="forecast-item">
+                                    <div class="forecast-time">7PM</div>
+                                    <div class="forecast-icon">🌅</div>
+                                    <div class="forecast-temp">24°</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Traffic Updates with Visual Indicators -->
+            <div class="card mt-16">
+                <div class="card__header">
+                    <h3 data-translate="traffic_updates">🚦 Traffic &amp; Route Updates</h3>
+                </div>
+                <div class="card__body">
+                    <!-- Traffic Status Overview -->
+                    <div class="traffic-overview mb-16">
+                        <div class="traffic-grid grid grid-cols-3 gap-8 text-center">
+                            <div class="traffic-status">
+                                <div class="traffic-light red"></div>
+                                <div class="traffic-label">Heavy</div>
+                                <div class="traffic-count">5 routes</div>
+                            </div>
+                            <div class="traffic-status">
+                                <div class="traffic-light yellow"></div>
+                                <div class="traffic-label">Moderate</div>
+                                <div class="traffic-count">12 routes</div>
+                            </div>
+                            <div class="traffic-status">
+                                <div class="traffic-light green"></div>
+                                <div class="traffic-label">Clear</div>
+                                <div class="traffic-count">28 routes</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Traffic Alerts -->
+                    <div class="traffic-alerts">
+                        <div class="alert-item status--error mb-12">
+                            <div class="alert-icon">🚧</div>
+                            <div class="alert-content">
+                                <div class="alert-title">Road Closure - Critical</div>
+                                <div class="alert-message" data-translate="traffic_alert_1">Road closure on NH-44 near Exit 12. Use alternate route via Ring Road.</div>
+                                <div class="alert-time">Updated 15 min ago</div>
+                            </div>
+                            <div class="alert-severity critical">HIGH</div>
+                        </div>
+                        
+                        <div class="alert-item status--warning mb-12">
+                            <div class="alert-icon">⚠️</div>
+                            <div class="alert-content">
+                                <div class="alert-title">Heavy Traffic</div>
+                                <div class="alert-message" data-translate="traffic_alert_2">Heavy traffic reported on Main Street. Expected delay: 15-20 minutes.</div>
+                                <div class="alert-time">Updated 5 min ago</div>
+                            </div>
+                            <div class="alert-severity medium">MED</div>
+                        </div>
+                        
+                        <div class="alert-item status--info">
+                            <div class="alert-icon">ℹ️</div>
+                            <div class="alert-content">
+                                <div class="alert-title">Route Diversion</div>
+                                <div class="alert-message" data-translate="traffic_alert_3">Route 15A temporarily diverted via Market Road due to construction.</div>
+                                <div class="alert-time">Updated 1 hour ago</div>
+                            </div>
+                            <div class="alert-severity low">LOW</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-16">
+                <div class="card__header">
+                    <h3 data-translate="safety_notices">🛡️ Safety Notices</h3>
+                </div>
+                <div class="card__body">
+                    <div class="status status--warning mb-12">
+                        <span data-translate="safety_notice_1">Speed limit enforcement increased in school zones (7 AM - 6 PM).</span>
+                    </div>
+                    <div class="status status--success mb-12">
+                        <span data-translate="safety_notice_2">✅ All emergency services operational. Response time: 8-12 minutes.</span>
+                    </div>
+                    <div class="status status--info">
+                        <span data-translate="safety_notice_3">Vehicle inspection drive ongoing this week. Ensure compliance documents ready.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-16">
+                <div class="card__header">
+                    <h3 data-translate="emergency_broadcasts">📢 Emergency Broadcasts</h3>
+                </div>
+                <div class="card__body">
+                    <div class="status status--info">
+                        <span data-translate="emergency_broadcast_1">No active emergency broadcasts. All systems operational.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resources Section -->
+        <div id="resources" class="hidden">
+            <h2 data-translate="resources_title">Resources &amp; Insights</h2>
+            
+            <div class="card mt-16">
+                <div class="card__header">
+                    <h3 data-translate="workflow_chart">📊 Transportation Guidelines Workflow</h3>
+                </div>
+                <div class="card__body text-center">
+                    <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/161d38bf9d0bd0c782498a30885004bf/3f46f7c3-81da-4f73-a82b-b69636689c45/fbb57869.png" alt="Transportation Guidelines QR Webapp Workflow" style="max-width: 100%; height: auto; border-radius: var(--radius-base);">
+                </div>
+            </div>
+
+            <div class="card mt-16">
+                <div class="card__header">
+                    <h3 data-translate="problems_solved">🎯 Problems Solved by This App</h3>
+                </div>
+                <div class="card__body text-center">
+                    <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/161d38bf9d0bd0c782498a30885004bf/8fcbca7f-c32d-4abe-851d-7246c62eb237/ae0352b4.png" alt="Transportation Problems Solved" style="max-width: 100%; height: auto; border-radius: var(--radius-base);">
+                </div>
+            </div>
+
+            <div class="card mt-16">
+                <div class="card__header">
+                    <h3 data-translate="feature_matrix">⚡ Feature Prioritization Matrix</h3>
+                </div>
+                <div class="card__body text-center">
+                    <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/161d38bf9d0bd0c782498a30885004bf/68e0fd60-cb23-41ba-8ae2-5d3e83b03489/dbb443bc.png" alt="Feature Prioritization Matrix" style="max-width: 100%; height: auto; border-radius: var(--radius-base);">
+                </div>
+            </div>
+
+            <div class="card mt-16">
+                <div class="card__header">
+                    <h3 data-translate="app_benefits">✅ Key Benefits</h3>
+                </div>
+                <div class="card__body">
+                    <ul class="checklist">
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="benefit_1">Instant access to safety guidelines via QR codes</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="benefit_2">Emergency contacts always available offline</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="benefit_3">Standardized safety procedures across all vehicles</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="benefit_4">Real-time issue reporting and feedback system</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="benefit_5">Multilingual support for diverse users</span>
+                        </li>
+                        <li class="checklist__item">
+                            <span class="checklist__text" data-translate="benefit_6">Mobile-friendly design for all smartphone users</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                welcome: "Welcome to Transportation Safety Guidelines",
+                subtitle: "Scan this QR code for instant access to safety protocols, emergency contacts, and compliance checklists",
+                emergency_button: "🚨 EMERGENCY HELP",
+                emergency_subtitle: "Tap for immediate emergency assistance",
+                safety_guidelines: "Safety Guidelines",
+                safety_subtitle: "Passenger & Driver Rules",
+                emergency_protocols: "Emergency Protocols",
+                emergency_subtitle_nav: "Step-by-step procedures",
+                compliance: "Compliance",
+                compliance_subtitle: "Checklists & Requirements",
+                vehicle_inspection: "Vehicle Inspection",
+                inspection_subtitle: "Daily safety checks",
+                report_issue: "Report Issue",
+                report_subtitle: "Safety concerns & feedback",
+                real_time_updates: "Real-time Updates",
+                updates_subtitle: "Traffic & weather alerts",
+                resources: "Resources",
+                resources_subtitle: "Charts & insights",
+                real_time_updates_title: "Real-time Updates",
+                updates_help_text: "Stay informed about current conditions and alerts",
+                last_updated: "Last updated:",
+                refresh: "🔄 Refresh",
+                weather_alerts: "🌤️ Weather Alerts",
+                weather_alert_1: "Heavy rain expected in next 2 hours. Reduce speed and maintain safe distance.",
+                weather_alert_2: "Temperature: 24°C | Visibility: Good | Wind: 15 km/h",
+                traffic_updates: "🚦 Traffic & Route Updates",
+                traffic_alert_1: "🚧 Road closure on NH-44 near Exit 12. Use alternate route via Ring Road.",
+                traffic_alert_2: "⚠️ Heavy traffic reported on Main Street. Expected delay: 15-20 minutes.",
+                traffic_alert_3: "ℹ️ Route 15A temporarily diverted via Market Road due to construction.",
+                safety_notices: "🛡️ Safety Notices",
+                safety_notice_1: "Speed limit enforcement increased in school zones (7 AM - 6 PM).",
+                safety_notice_2: "✅ All emergency services operational. Response time: 8-12 minutes.",
+                safety_notice_3: "Vehicle inspection drive ongoing this week. Ensure compliance documents ready.",
+                emergency_broadcasts: "📢 Emergency Broadcasts",
+                emergency_broadcast_1: "No active emergency broadcasts. All systems operational.",
+                emergency_contacts_title: "Emergency Contacts",
+                emergency_help_text: "Call immediately for assistance",
+                emergency_tips: "Emergency Tips",
+                tip_1: "Stay calm and assess the situation",
+                tip_2: "Call appropriate emergency number",
+                tip_3: "Provide clear location information",
+                tip_4: "Follow dispatcher instructions",
+                safety_guidelines_title: "Safety Guidelines",
+                passenger_safety: "👥 Passenger Safety",
+                boarding_rules: "Boarding Rules",
+                board_1: "Wait for vehicle to come to complete stop",
+                board_2: "Allow passengers to exit before boarding",
+                board_3: "Hold handrails while boarding and exiting",
+                board_4: "Move to available seats quickly",
+                board_5: "Keep aisles and exits clear",
+                behavior_rules: "Behavior Rules",
+                behave_1: "Remain seated while vehicle is moving",
+                behave_2: "Keep noise levels reasonable",
+                behave_3: "No smoking or alcohol consumption",
+                behave_4: "Respect other passengers",
+                behave_5: "Follow conductor/driver instructions",
+                driver_protocols: "🚗 Driver Protocols",
+                safety_requirements: "Safety Requirements",
+                driver_1: "Valid driving license (minimum 5 years experience for school buses)",
+                driver_2: "No mobile phone use while driving",
+                driver_3: "Maximum speed limit: 50 km/h in city, 40 km/h for school buses",
+                driver_4: "Mandatory rest breaks every 4 hours",
+                driver_5: "Zero tolerance for alcohol/drugs",
+                driver_6: "Uniform and identification required",
+                emergency_protocols_title: "Emergency Protocols",
+                fire_emergency: "🔥 Fire Emergency",
+                fire_1: "Stop vehicle immediately in safe location",
+                fire_2: "Turn off engine and electrical systems",
+                fire_3: "Evacuate all passengers using nearest exits",
+                fire_4: "Move passengers at least 100 feet away",
+                fire_5: "Call fire department (101)",
+                fire_6: "Use fire extinguisher only if safe to do so",
+                fire_7: "Do not re-enter vehicle",
+                accident_response: "🚨 Accident Response",
+                accident_1: "Ensure your safety first",
+                accident_2: "Check for injuries",
+                accident_3: "Call emergency services (100/108)",
+                accident_4: "Move vehicles if blocking traffic (if safe)",
+                accident_5: "Set up warning triangles/hazard lights",
+                accident_6: "Exchange insurance information",
+                accident_7: "Document scene with photos",
+                accident_8: "Report to transport authority",
+                medical_emergency: "🏥 Medical Emergency",
+                medical_1: "Stop vehicle safely",
+                medical_2: "Assess patient condition",
+                medical_3: "Call ambulance (108)",
+                medical_4: "Provide first aid if trained",
+                medical_5: "Keep patient calm and comfortable",
+                medical_6: "Clear airway if needed",
+                medical_7: "Control bleeding with pressure",
+                medical_8: "Do not move severely injured persons",
+                compliance_title: "Compliance Requirements",
+                documentation: "📄 Documentation",
+                doc_1: "Valid registration certificate",
+                doc_2: "Insurance papers",
+                doc_3: "Driver's license",
+                doc_4: "Route permit",
+                doc_5: "Fitness certificate",
+                doc_6: "Pollution under control certificate",
+                safety_equipment: "🛠️ Safety Equipment",
+                equip_1: "Fire extinguisher (2 minimum for buses)",
+                equip_2: "First aid kit",
+                equip_3: "Warning triangle",
+                equip_4: "Speed governor (40 km/h limit)",
+                equip_5: "Emergency exits clearly marked",
+                equip_6: "Seat belts where required",
+                vehicle_inspection_title: "Daily Vehicle Inspection",
+                exterior_check: "🚗 Exterior Check",
+                ext_1: "Check body damage, dents, scratches",
+                ext_2: "Inspect tires for wear and proper pressure",
+                ext_3: "Test all lights (headlights, taillights, indicators)",
+                ext_4: "Check mirrors for damage and proper adjustment",
+                ext_5: "Verify license plate visibility",
+                interior_check: "🪑 Interior Check",
+                int_1: "Check all seats and seatbelts",
+                int_2: "Test door operations and locks",
+                int_3: "Verify emergency exits function",
+                int_4: "Check first aid kit and fire extinguisher",
+                int_5: "Ensure handrails secure",
+                mechanical_check: "⚙️ Mechanical Check",
+                mech_1: "Check engine oil level",
+                mech_2: "Inspect brake fluid level",
+                mech_3: "Test steering responsiveness",
+                mech_4: "Check windshield wipers and washers",
+                mech_5: "Verify horn functionality",
+                report_issue_title: "Report Safety Issue",
+                issue_type: "Issue Type",
+                select_issue: "Select issue type",
+                safety_concern: "Safety Concern",
+                maintenance_issue: "Maintenance Issue",
+                driver_behavior: "Driver Behavior",
+                equipment_problem: "Equipment Problem",
+                route_issue: "Route Issue",
+                other: "Other",
+                vehicle_number: "Vehicle Number",
+                location: "Location",
+                description: "Description",
+                photo_evidence: "Photo Evidence (Optional)",
+                upload_text: "Tap to upload photos",
+                contact_info: "Contact Information (Optional)",
+                submit_report: "Submit Report",
+                report_submitted: "Report submitted successfully! Thank you for helping improve transportation safety.",
+                resources_title: "Resources & Insights",
+                workflow_chart: "📊 Transportation Guidelines Workflow",
+                problems_solved: "🎯 Problems Solved by This App",
+                feature_matrix: "⚡ Feature Prioritization Matrix",
+                app_benefits: "✅ Key Benefits",
+                benefit_1: "Instant access to safety guidelines via QR codes",
+                benefit_2: "Emergency contacts always available offline",
+                benefit_3: "Standardized safety procedures across all vehicles",
+                benefit_4: "Real-time issue reporting and feedback system",
+                benefit_5: "Multilingual support for diverse users",
+                benefit_6: "Mobile-friendly design for all smartphone users"
+            },
+            hi: {
+                welcome: "परिवहन सुरक्षा दिशानिर्देशों में आपका स्वागत है",
+                subtitle: "सुरक्षा प्रोटोकॉल, आपातकालीन संपर्क और अनुपालन चेकलिस्ट तक तुरंत पहुंच के लिए इस QR कोड को स्कैन करें",
+                emergency_button: "🚨 आपातकालीन सहायता",
+                emergency_subtitle: "तत्काल आपातकालीन सहायता के लिए टैप करें",
+                safety_guidelines: "सुरक्षा दिशानिर्देश",
+                safety_subtitle: "यात्री और चालक नियम",
+                emergency_protocols: "आपातकालीन प्रोटोकॉल",
+                emergency_subtitle_nav: "चरणबद्ध प्रक्रियाएं",
+                compliance: "अनुपालन",
+                compliance_subtitle: "चेकलिस्ट और आवश्यकताएं",
+                vehicle_inspection: "वाहन निरीक्षण",
+                inspection_subtitle: "दैनिक सुरक्षा जांच",
+                report_issue: "समस्या की रिपोर्ट करें",
+                report_subtitle: "सुरक्षा चिंताएं और प्रतिक्रिया",
+                real_time_updates: "वास्तविक समय अपडेट",
+                updates_subtitle: "यातायात और मौसम अलर्ट",
+                resources: "संसाधन",
+                resources_subtitle: "चार्ट और अंतर्दृष्टि",
+                real_time_updates_title: "वास्तविक समय अपडेट",
+                updates_help_text: "वर्तमान स्थितियों और अलर्ट के बारे में जानकारी रखें",
+                last_updated: "अंतिम अपडेट:",
+                refresh: "🔄 ताज़ा करें",
+                weather_alerts: "🌤️ मौसम अलर्ट",
+                weather_alert_1: "अगले 2 घंटों में भारी बारिश की उम्मीद। गति कम करें और सुरक्षित दूरी बनाए रखें।",
+                weather_alert_2: "तापमान: 24°C | दृश्यता: अच्छी | हवा: 15 किमी/घंटा",
+                traffic_updates: "🚦 यातायात और मार्ग अपडेट",
+                traffic_alert_1: "🚧 एक्जिट 12 के पास NH-44 पर सड़क बंद। रिंग रोड से वैकल्पिक मार्ग का उपयोग करें।",
+                traffic_alert_2: "⚠️ मेन स्ट्रीट पर भारी ट्रैफिक की रिपोर्ट। अपेक्षित देरी: 15-20 मिनट।",
+                traffic_alert_3: "ℹ️ निर्माण कार्य के कारण रूट 15A को अस्थायी रूप से मार्केट रोड से बदल दिया गया।",
+                safety_notices: "🛡️ सुरक्षा नोटिस",
+                safety_notice_1: "स्कूल क्षेत्रों में गति सीमा प्रवर्तन बढ़ाया गया (सुबह 7 - शाम 6)।",
+                safety_notice_2: "✅ सभी आपातकालीन सेवाएं चालू। प्रतिक्रिया समय: 8-12 मिनट।",
+                safety_notice_3: "इस सप्ताह वाहन निरीक्षण अभियान चल रहा। अनुपालन दस्तावेज तैयार रखें।",
+                emergency_broadcasts: "📢 आपातकालीन प्रसारण",
+                emergency_broadcast_1: "कोई सक्रिय आपातकालीन प्रसारण नहीं। सभी सिस्टम चालू।",
+                emergency_contacts_title: "आपातकालीन संपर्क",
+                emergency_help_text: "सहायता के लिए तुरंत कॉल करें",
+                emergency_tips: "आपातकालीन सुझाव",
+                tip_1: "शांत रहें और स्थिति का आकलन करें",
+                tip_2: "उपयुक्त आपातकालीन नंबर पर कॉल करें",
+                tip_3: "स्पष्ट स्थान की जानकारी प्रदान करें",
+                tip_4: "डिस्पैचर के निर्देशों का पालन करें",
+                safety_guidelines_title: "सुरक्षा दिशानिर्देश",
+                passenger_safety: "👥 यात्री सुरक्षा",
+                boarding_rules: "चढ़ने के नियम",
+                board_1: "वाहन के पूरी तरह रुकने का इंतजार करें",
+                board_2: "चढ़ने से पहले यात्रियों को उतरने दें",
+                board_3: "चढ़ते और उतरते समय हैंडरेल पकड़ें",
+                board_4: "उपलब्ध सीटों पर जल्दी जाएं",
+                board_5: "गलियारों और निकास को साफ रखें",
+                behavior_rules: "व्यवहार के नियम",
+                behave_1: "वाहन चलते समय बैठे रहें",
+                behave_2: "शोर का स्तर उचित रखें",
+                behave_3: "धूम्रपान या शराब का सेवन न करें",
+                behave_4: "अन्य यात्रियों का सम्मान करें",
+                behave_5: "कंडक्टर/चालक के निर्देशों का पालन करें",
+                driver_protocols: "🚗 चालक प्रोटोकॉल",
+                safety_requirements: "सुरक्षा आवश्यकताएं",
+                driver_1: "वैध ड्राइविंग लाइसेंस (स्कूल बसों के लिए न्यूनतम 5 साल का अनुभव)",
+                driver_2: "ड्राइविंग करते समय मोबाइल फोन का उपयोग न करें",
+                driver_3: "अधिकतम गति सीमा: शहर में 50 किमी/घंटा, स्कूल बसों के लिए 40 किमी/घंटा",
+                driver_4: "हर 4 घंटे में अनिवार्य आराम",
+                driver_5: "शराब/नशीले पदार्थों के लिए शून्य सहनशीलता",
+                driver_6: "वर्दी और पहचान आवश्यक",
+                emergency_protocols_title: "आपातकालीन प्रोटोकॉल",
+                fire_emergency: "🔥 आग की आपात स्थिति",
+                fire_1: "वाहन को तुरंत सुरक्षित स्थान पर रोकें",
+                fire_2: "इंजन और विद्युत सिस्टम बंद करें",
+                fire_3: "निकटतम निकास का उपयोग करके सभी यात्रियों को निकालें",
+                fire_4: "यात्रियों को कम से कम 100 फीट दूर ले जाएं",
+                fire_5: "फायर डिपार्टमेंट को कॉल करें (101)",
+                fire_6: "केवल सुरक्षित होने पर ही अग्निशामक का उपयोग करें",
+                fire_7: "वाहन में वापस न जाएं",
+                accident_response: "🚨 दुर्घटना प्रतिक्रिया",
+                accident_1: "पहले अपनी सुरक्षा सुनिश्चित करें",
+                accident_2: "चोटों की जांच करें",
+                accident_3: "आपातकालीन सेवाओं को कॉल करें (100/108)",
+                accident_4: "यदि ट्रैफिक में बाधा हो तो वाहनों को हटाएं (यदि सुरक्षित हो)",
+                accident_5: "चेतावनी त्रिभुज/खतरे की रोशनी लगाएं",
+                accident_6: "बीमा की जानकारी का आदान-प्रदान करें",
+                accident_7: "फोटो के साथ दृश्य का दस्तावेजीकरण करें",
+                accident_8: "परिवहन प्राधिकरण को रिपोर्ट करें",
+                medical_emergency: "🏥 चिकित्सा आपातकाल",
+                medical_1: "वाहन को सुरक्षित रूप से रोकें",
+                medical_2: "रोगी की स्थिति का आकलन करें",
+                medical_3: "एम्बुलेंस को कॉल करें (108)",
+                medical_4: "यदि प्रशिक्षित हैं तो प्राथमिक चिकित्सा प्रदान करें",
+                medical_5: "रोगी को शांत और आरामदायक रखें",
+                medical_6: "यदि आवश्यक हो तो वायुमार्ग साफ करें",
+                medical_7: "दबाव से रक्तस्राव को नियंत्रित करें",
+                medical_8: "गंभीर रूप से घायल व्यक्तियों को न हिलाएं",
+                compliance_title: "अनुपालन आवश्यकताएं",
+                documentation: "📄 दस्तावेजीकरण",
+                doc_1: "वैध पंजीकरण प्रमाणपत्र",
+                doc_2: "बीमा पत्र",
+                doc_3: "ड्राइवर का लाइसेंस",
+                doc_4: "मार्ग परमिट",
+                doc_5: "फिटनेस प्रमाणपत्र",
+                doc_6: "प्रदूषण नियंत्रण प्रमाणपत्र",
+                safety_equipment: "🛠️ सुरक्षा उपकरण",
+                equip_1: "अग्निशामक (बसों के लिए न्यूनतम 2)",
+                equip_2: "प्राथमिक चिकित्सा किट",
+                equip_3: "चेतावनी त्रिभुज",
+                equip_4: "गति नियंत्रक (40 किमी/घंटा सीमा)",
+                equip_5: "आपातकालीन निकास स्पष्ट रूप से चिह्नित",
+                equip_6: "जहां आवश्यक हो सीट बेल्ट",
+                vehicle_inspection_title: "दैनिक वाहन निरीक्षण",
+                exterior_check: "🚗 बाहरी जांच",
+                ext_1: "शरीर की क्षति, दांत, खरोंच की जांच करें",
+                ext_2: "टायरों की घिसावट और उचित दबाव की जांच करें",
+                ext_3: "सभी रोशनी का परीक्षण करें (हेडलाइट्स, टेललाइट्स, इंडिकेटर)",
+                ext_4: "क्षति और उचित समायोजन के लिए दर्पण की जांच करें",
+                ext_5: "लाइसेंस प्लेट की दृश्यता सत्यापित करें",
+                interior_check: "🪑 आंतरिक जांच",
+                int_1: "सभी सीटों और सीटबेल्ट की जांच करें",
+                int_2: "दरवाजे के संचालन और ताले का परीक्षण करें",
+                int_3: "आपातकालीन निकास के कार्य की पुष्टि करें",
+                int_4: "प्राथमिक चिकित्सा किट और अग्निशामक की जांच करें",
+                int_5: "हैंडरेल सुरक्षित सुनिश्चित करें",
+                mechanical_check: "⚙️ यांत्रिक जांच",
+                mech_1: "इंजन तेल के स्तर की जांच करें",
+                mech_2: "ब्रेक द्रव स्तर का निरीक्षण करें",
+                mech_3: "स्टीयरिंग प्रतिक्रिया का परीक्षण करें",
+                mech_4: "विंडशील्ड वाइपर और वॉशर की जांच करें",
+                mech_5: "हॉर्न की कार्यक्षमता सत्यापित करें",
+                report_issue_title: "सुरक्षा समस्या की रिपोर्ट करें",
+                issue_type: "समस्या का प्रकार",
+                select_issue: "समस्या का प्रकार चुनें",
+                safety_concern: "सुरक्षा चिंता",
+                maintenance_issue: "रखरखाव की समस्या",
+                driver_behavior: "चालक व्यवहार",
+                equipment_problem: "उपकरण की समस्या",
+                route_issue: "मार्ग की समस्या",
+                other: "अन्य",
+                vehicle_number: "वाहन संख्या",
+                location: "स्थान",
+                description: "विवरण",
+                photo_evidence: "फोटो साक्ष्य (वैकल्पिक)",
+                upload_text: "फ़ोटो अपलोड करने के लिए टैप करें",
+                contact_info: "संपर्क जानकारी (वैकल्पिक)",
+                submit_report: "रिपोर्ट जमा करें",
+                report_submitted: "रिपोर्ट सफलतापूर्वक जमा की गई! परिवहन सुरक्षा में सुधार करने में मदद करने के लिए धन्यवाद।",
+                resources_title: "संसाधन और अंतर्दृष्टि",
+                workflow_chart: "📊 परिवहन दिशानिर्देश वर्कफ़्लो",
+                problems_solved: "🎯 इस ऐप द्वारा हल की गई समस्याएं",
+                feature_matrix: "⚡ फीचर प्राथमिकता मैट्रिक्स",
+                app_benefits: "✅ मुख्य लाभ",
+                benefit_1: "QR कोड के माध्यम से सुरक्षा दिशानिर्देशों तक तत्काल पहुंच",
+                benefit_2: "आपातकालीन संपर्क हमेशा ऑफलाइन उपलब्ध",
+                benefit_3: "सभी वाहनों में मानकीकृत सुरक्षा प्रक्रियाएं",
+                benefit_4: "वास्तविक समय समस्या रिपोर्टिंग और प्रतिक्रिया प्रणाली",
+                benefit_5: "विविध उपयोगकर्ताओं के लिए बहुभाषी समर्थन",
+                benefit_6: "सभी स्मार्टफोन उपयोगकर्ताओं के लिए मोबाइल-अनुकूल डिज़ाइन"
+            }
+        };
+
+        // Emergency contacts data
+        const emergencyContacts = [
+            {
+                number: "100",
+                name: "Police Emergency",
+                description: "Crime, accident, emergency assistance"
+            },
+            {
+                number: "101",
+                name: "Fire Emergency",
+                description: "Fire, rescue operations"
+            },
+            {
+                number: "108",
+                name: "Ambulance",
+                description: "Medical emergency, ambulance service"
+            },
+            {
+                number: "1033",
+                name: "Highway Helpline",
+                description: "Highway emergency, breakdown assistance"
+            },
+            {
+                number: "1091",
+                name: "Women Safety",
+                description: "Women in distress"
+            }
+        ];
+
+        // Current language
+        let currentLanguage = 'en';
+
+        // Navigation functions
+        function showDashboard() {
+            hideAllSections();
+            document.getElementById('dashboard').classList.remove('hidden');
+        }
+
+        function showEmergency() {
+            hideAllSections();
+            document.getElementById('emergency').classList.remove('hidden');
+            populateEmergencyContactsVisual();
+            showNotification('Emergency section loaded', 'info');
+        }
+
+        function showSafetyGuidelines() {
+            hideAllSections();
+            document.getElementById('safety-guidelines').classList.remove('hidden');
+        }
+
+        function showEmergencyProtocols() {
+            hideAllSections();
+            document.getElementById('emergency-protocols').classList.remove('hidden');
+        }
+
+        function showCompliance() {
+            hideAllSections();
+            document.getElementById('compliance').classList.remove('hidden');
+        }
+
+        function showVehicleInspection() {
+            hideAllSections();
+            document.getElementById('vehicle-inspection').classList.remove('hidden');
+        }
+
+        function showReportIssue() {
+            hideAllSections();
+            document.getElementById('report-issue').classList.remove('hidden');
+        }
+
+        function showResources() {
+            hideAllSections();
+            document.getElementById('resources').classList.remove('hidden');
+        }
+
+        function showRealTimeUpdates() {
+            hideAllSections();
+            document.getElementById('real-time-updates').classList.remove('hidden');
+            updateLastRefreshTime();
+        }
+
+        function hideAllSections() {
+            const sections = ['dashboard', 'emergency', 'safety-guidelines', 'emergency-protocols', 'compliance', 'vehicle-inspection', 'report-issue', 'real-time-updates', 'resources'];
+            sections.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+        }
+
+        // Language functions
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Update flag buttons
+            document.querySelectorAll('.flag-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update legacy language buttons if they exist
+            document.querySelectorAll('.language-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(lang === 'hi' ? 'हिं' : 'en')) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Update all translatable elements
+            updateTranslations();
+            
+            // Add visual feedback
+            showNotification(`Language changed to ${lang === 'hi' ? 'Hindi' : 'English'}`, 'success');
+        }
+
+        function updateTranslations() {
+            const elements = document.querySelectorAll('[data-translate]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[currentLanguage] && translations[currentLanguage][key]) {
+                    element.textContent = translations[currentLanguage][key];
+                }
+            });
+        }
+
+        // Legacy emergency contacts function (kept for compatibility)
+        function populateEmergencyContacts() {
+            // Use the enhanced visual version instead
+            populateEmergencyContactsVisual();
+        }
+
+        function callEmergency(number) {
+            // In a real app, this would initiate a phone call
+            alert(`Calling ${number}...\n\nNote: In a real deployment, this would directly dial the emergency number.`);
+        }
+
+        // Report form handling
+        document.addEventListener('DOMContentLoaded', function() {
+            const reportForm = document.getElementById('issue-form');
+            if (reportForm) {
+                reportForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Simulate form submission
+                    setTimeout(() => {
+                        document.getElementById('report-success').classList.remove('hidden');
+                        reportForm.reset();
+                        
+                        // Hide success message after 5 seconds
+                        setTimeout(() => {
+                            document.getElementById('report-success').classList.add('hidden');
+                        }, 5000);
+                    }, 1000);
+                });
+            }
+
+            // File upload handling
+            const photoInput = document.getElementById('photo-input');
+            if (photoInput) {
+                photoInput.addEventListener('change', function(e) {
+                    const files = e.target.files;
+                    const uploadText = document.querySelector('.file-upload__text');
+                    if (files.length > 0) {
+                        uploadText.textContent = `${files.length} file(s) selected`;
+                    } else {
+                        uploadText.textContent = 'Tap to upload photos';
+                    }
+                });
+            }
+
+            // Initialize emergency contacts
+            populateEmergencyContacts();
+        });
+
+        // Real-time updates functions
+        function refreshUpdates() {
+            // Simulate refresh with loading state
+            const refreshBtn = document.querySelector('[onclick="refreshUpdates()"]');
+            const originalText = refreshBtn.textContent;
+            refreshBtn.textContent = '🔄 Refreshing...';
+            refreshBtn.disabled = true;
+            
+            setTimeout(() => {
+                refreshBtn.textContent = originalText;
+                refreshBtn.disabled = false;
+                updateLastRefreshTime();
+                
+                // Show success message
+                const successDiv = document.createElement('div');
+                successDiv.className = 'success-message mt-16';
+                successDiv.textContent = 'Updates refreshed successfully!';
+                document.getElementById('real-time-updates').appendChild(successDiv);
+                
+                setTimeout(() => {
+                    successDiv.remove();
+                }, 3000);
+            }, 2000);
+        }
+
+        function updateLastRefreshTime() {
+            const timeElement = document.getElementById('last-update-time');
+            if (timeElement) {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString();
+                timeElement.textContent = `${timeString}`;
+            }
+        }
+
+        // Accessibility: keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                showDashboard();
+            }
+        });
+
+        // Visual Interactive Functions
+        function selectIssueCategory(category) {
+            // Remove previous selections
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Select the clicked category
+            const categoryCard = document.querySelector(`[data-category="${category}"]`);
+            if (categoryCard) {
+                categoryCard.classList.add('selected');
+                
+                // Update the form select
+                const issueTypeSelect = document.getElementById('issue-type');
+                if (issueTypeSelect) {
+                    issueTypeSelect.value = category;
+                }
+                
+                // Show visual feedback
+                showNotification('Category selected', 'success');
+            }
+        }
+        
+        function toggleInspectionPart(partName) {
+            const part = document.querySelector(`[data-part="${partName}"]`);
+            if (part) {
+                const statusIndicator = part.querySelector('.status-indicator');
+                
+                // Cycle through statuses: good -> warning -> danger -> good
+                if (statusIndicator.classList.contains('good')) {
+                    statusIndicator.classList.remove('good');
+                    statusIndicator.classList.add('warning');
+                    showNotification(`${partName} needs attention`, 'warning');
+                } else if (statusIndicator.classList.contains('warning')) {
+                    statusIndicator.classList.remove('warning');
+                    statusIndicator.classList.add('danger');
+                    showNotification(`${partName} requires immediate action`, 'error');
+                } else {
+                    statusIndicator.classList.remove('danger');
+                    statusIndicator.classList.add('good');
+                    showNotification(`${partName} is now good`, 'success');
+                }
+            }
+        }
+        
+        function showNotification(message, type = 'info') {
+            // Remove any existing notifications
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 12px 20px;
+                border-radius: 8px;
+                color: white;
+                font-weight: 500;
+                z-index: 1000;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                max-width: 300px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            `;
+            
+            // Set background color based on type
+            const colors = {
+                success: '#4CAF50',
+                error: '#F44336',
+                warning: '#FF9800',
+                info: '#2196F3'
+            };
+            notification.style.backgroundColor = colors[type] || colors.info;
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 10);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+        function callEmergencyVisual(number, service) {
+            // Show visual confirmation
+            const confirmation = confirm(`Call ${service} (${number})?\n\nThis will dial the emergency number.`);
+            if (confirmation) {
+                showNotification(`Calling ${service}...`, 'info');
+                // In a real app, this would initiate a phone call
+                setTimeout(() => {
+                    showNotification(`Connected to ${service}`, 'success');
+                }, 1500);
+            }
+        }
+        
+        // Enhanced emergency contacts
+        function populateEmergencyContactsVisual() {
+            const container = document.getElementById('emergency-contacts');
+            container.innerHTML = '';
+            
+            const visualContacts = [
+                { number: "100", name: "Police Emergency", description: "Crime, accident, emergency assistance", icon: "🚔", color: "#1976D2" },
+                { number: "101", name: "Fire Emergency", description: "Fire, rescue operations", icon: "🚒", color: "#D32F2F" },
+                { number: "108", name: "Ambulance", description: "Medical emergency, ambulance service", icon: "🚑", color: "#388E3C" },
+                { number: "1033", name: "Highway Helpline", description: "Highway emergency, breakdown assistance", icon: "🛣️", color: "#F57C00" },
+                { number: "1091", name: "Women Safety", description: "Women in distress", icon: "👮‍♀️", color: "#7B1FA2" }
+            ];
+            
+            visualContacts.forEach(contact => {
+                const contactDiv = document.createElement('div');
+                contactDiv.className = 'emergency-contact-visual';
+                contactDiv.style.cssText = `
+                    background: var(--color-surface);
+                    border: 2px solid ${contact.color};
+                    border-radius: var(--radius-lg);
+                    padding: var(--space-20);
+                    margin-bottom: var(--space-16);
+                    transition: all var(--duration-normal);
+                    cursor: pointer;
+                `;
+                
+                contactDiv.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: var(--space-16); margin-bottom: var(--space-12);">
+                        <div style="font-size: 2.5rem;">${contact.icon}</div>
+                        <div style="flex: 1;">
+                            <div style="font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); color: ${contact.color}; margin-bottom: var(--space-4);">${contact.number}</div>
+                            <div style="font-weight: var(--font-weight-semibold); margin-bottom: var(--space-4);">${contact.name}</div>
+                        </div>
+                        <div style="font-size: 1.5rem; color: ${contact.color};">📞</div>
+                    </div>
+                    <div style="font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--space-12);">${contact.description}</div>
+                    <button class="btn btn--primary btn--full-width" style="background: ${contact.color}; border-color: ${contact.color};">
+                        📞 Call ${contact.number} - ${contact.name}
+                    </button>
+                `;
+                
+                // Add hover effects
+                contactDiv.addEventListener('mouseenter', () => {
+                    contactDiv.style.transform = 'translateY(-4px)';
+                    contactDiv.style.boxShadow = '0 8px 25px rgba(0,0,0,0.15)';
+                });
+                
+                contactDiv.addEventListener('mouseleave', () => {
+                    contactDiv.style.transform = 'translateY(0)';
+                    contactDiv.style.boxShadow = 'none';
+                });
+                
+                // Add click handler for the button
+                const button = contactDiv.querySelector('button');
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    callEmergencyVisual(contact.number, contact.name);
+                });
+                
+                container.appendChild(contactDiv);
+            });
+        }
+        
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default language
+            updateTranslations();
+            
+            // Initialize visual emergency contacts
+            populateEmergencyContactsVisual();
+            
+            // Add click handlers for category cards
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const category = card.getAttribute('data-category');
+                    selectIssueCategory(category);
+                });
+            });
+            
+            // Add click handlers for inspection parts
+            document.querySelectorAll('.inspection-part').forEach(part => {
+                part.addEventListener('click', () => {
+                    const partName = part.getAttribute('data-part');
+                    toggleInspectionPart(partName);
+                });
+            });
+            
+            // Add click handlers for quick emergency contacts
+            document.querySelectorAll('.quick-contact').forEach(contact => {
+                contact.addEventListener('click', () => {
+                    showEmergency();
+                });
+            });
+            
+            // Enhanced visual feedback for buttons
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    btn.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        btn.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+            
+            // Add visual feedback for form interactions
+            document.querySelectorAll('.form-control').forEach(input => {
+                input.addEventListener('focus', () => {
+                    input.style.transform = 'scale(1.02)';
+                });
+                
+                input.addEventListener('blur', () => {
+                    input.style.transform = 'scale(1)';
+                });
+            });
+            
+            // Check if accessing via QR code
+            const urlParams = new URLSearchParams(window.location.search);
+            const qrAccess = urlParams.get('qr');
+            
+            if (qrAccess) {
+                showNotification('Welcome! Accessed via QR Code', 'success');
+            }
+            
+            // Detect user's preferred language
+            const browserLang = navigator.language || navigator.userLanguage;
+            if (browserLang.startsWith('hi')) {
+                // Find and click the Hindi flag button
+                const hindiBtn = document.querySelector('.flag-btn:not(.active)');
+                if (hindiBtn) {
+                    setTimeout(() => hindiBtn.click(), 500);
+                }
+            }
+            
+            // Add welcome message
+            setTimeout(() => {
+                showNotification('Transportation Safety App Loaded', 'success');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
